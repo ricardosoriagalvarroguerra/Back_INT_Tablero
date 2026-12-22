@@ -101,7 +101,8 @@ export async function historico(iso3: string) {
      WHERE c.iso3 = $1 AND i.codigo = 'policy_rate' ORDER BY t.fecha`,
     [iso3],
   );
-  const y10 = await mensual(
+  // Brasil: la serie guardada es la TJLP/TLP del BNDES, no un bono a 10 años (ver connectors/oecd.ts).
+  const y10 = iso3 === 'BRA' ? [] : await mensual(
     `SELECT to_char(date_trunc('month', fecha),'YYYY-MM') f, avg(valor)::float8 v FROM fact_market
      WHERE symbol = $1 GROUP BY 1 ORDER BY 1`,
     [iso3 === 'USA' ? 'UST10Y' : `${iso3}_GB10Y`],
@@ -400,6 +401,8 @@ export async function riesgoSoberano() {
     `SELECT DISTINCT ON (m.country_id) c.iso3, m.valor::float8 AS y10
      FROM fact_market m JOIN dim_country c ON c.id = m.country_id
      WHERE m.clase = 'yield' AND (m.symbol = c.iso3 || '_GB10Y' OR (c.iso3 = 'USA' AND m.symbol = 'UST10Y'))
+       AND m.symbol <> 'BRA_GB10Y'                   -- TJLP/TLP, no un bono (ver connectors/oecd.ts)
+       AND m.fecha >= now() - interval '12 months'   -- un dato de hace años no es el rendimiento de hoy (RUS: jun-2018)
      ORDER BY m.country_id, m.fecha DESC`,
   );
   const y10ByIso = new Map<string, number>();

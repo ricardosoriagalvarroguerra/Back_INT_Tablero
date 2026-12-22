@@ -85,7 +85,7 @@ nunca es una proyección futura (`v_indicator_latest` corta en el año en curso)
 - Deuda bruta (`GGXWDG_NGDP`) en `Y` y al horizonte WEO (hasta `Y+5`); trayectoria creciente /
   decreciente si el cambio supera ±5 pp.
 - **Crecimiento nominal esperado** `g` = promedio `Y+1…Y+3` de `(1+g_real)(1+π) − 1` (FMI).
-- **r − g** con `r` = rendimiento soberano 10A (FRED/BCE/OCDE; sólo donde existe).
+- **r − g** con `r` = rendimiento soberano 10A (FRED/BCE/OCDE; sólo donde existe un dato de los últimos 12 meses; Brasil queda fuera porque la OCDE publica la TJLP/TLP, no un bono).
 - **Balance global estabilizador** `b* = −d·g/(1+g)` (deuda/PIB constante, aproximación estándar
   de la restricción presupuestaria). **Brecha** = balance `Y` − `b*` (negativa: la deuda sube).
 - Preocupantes: deuda ≥ 90% y Δ al horizonte > +5 pp.
