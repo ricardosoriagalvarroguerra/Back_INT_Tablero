@@ -471,7 +471,9 @@ function seccionDeuda(D: Datos, Y: number) {
         if (g != null && pi != null) gns.push(((1 + g / 100) * (1 + pi / 100) - 1) * 100);
       }
       const gn = gns.length ? mean(gns)! : null;
-      const y10 = ultimo(D.mercado.get(p.iso3 === 'USA' ? 'UST10Y' : `${p.iso3}_GB10Y`) ?? [])?.valor ?? null;
+      // Brasil queda fuera (la OCDE publica la TJLP/TLP, no un bono) y un rendimiento de hace más de un año no es «actual».
+      const u10 = p.iso3 === 'BRA' ? null : ultimo(D.mercado.get(p.iso3 === 'USA' ? 'UST10Y' : `${p.iso3}_GB10Y`) ?? []);
+      const y10 = u10 && fechaISO(u10.fecha) >= restarDias(new Date().toISOString(), 365) ? u10.valor : null;
       const rg = y10 != null && gn != null ? y10 - gn : null;
       // balance global que estabiliza la deuda/PIB: b* = −d·gn/(1+gn)
       const bEst = gn != null ? (-d * (gn / 100)) / (1 + gn / 100) : null;

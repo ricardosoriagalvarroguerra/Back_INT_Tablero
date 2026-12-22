@@ -11,8 +11,10 @@ import { countryMaps, sourceId, upsertMarket, type MarketRow } from '../lib/inge
 const BASE = 'https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_KEI@DF_KEI,4.0';
 
 // REF_AREA con IRLT en KEI (fuera de la zona euro, que cubre el BCE).
+// Sin BRA: lo que la OCDE publica como tasa larga de Brasil es la TJLP/TLP (5,5% en ene-2015,
+// 7,03% en ene-2019…), una tasa administrada del BNDES, no el rendimiento de un bono a 10 años.
 const OECD_AREAS = [
-  'AUS', 'BRA', 'CAN', 'CHE', 'CHL', 'CHN', 'COL', 'GBR', 'IDN', 'IND', 'ISR',
+  'AUS', 'CAN', 'CHE', 'CHL', 'CHN', 'COL', 'GBR', 'IDN', 'IND', 'ISR',
   'JPN', 'KOR', 'MEX', 'NOR', 'POL', 'RUS', 'SWE', 'TUR', 'USA', 'ZAF',
 ];
 
